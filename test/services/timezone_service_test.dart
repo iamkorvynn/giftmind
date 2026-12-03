@@ -14,7 +14,7 @@ void main() {
       final loc = TimezoneService.resolveLocalLocation(
         nowOverride: DateTime.utc(2026, 12, 3, 9, 0),
       );
-      expect(loc.currentTimeZone.offset, 0);
+      expect(loc.currentTimeZone.offset, Duration.zero);
     });
 
     test('toLocalTz converts local DateTime to tz.TZDateTime in tz.local', () {

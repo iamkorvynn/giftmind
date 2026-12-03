@@ -36,7 +36,7 @@ class TimezoneService {
     tz.Location? offsetFallback;
     for (final location in tz.timeZoneDatabase.locations.values) {
       final zone = location.currentTimeZone;
-      if (zone.offset == offsetMs) {
+      if (zone.offset.inMilliseconds == offsetMs) {
         if (zone.abbreviation == name) {
           return location;
         }
