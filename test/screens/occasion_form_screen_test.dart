@@ -16,7 +16,7 @@ void main() {
     late AppController controller;
 
     setUp(() async {
-      dbHelper = DatabaseHelper.inMemory(databaseFactoryFfi);
+      dbHelper = DatabaseHelper.inMemory(databaseFactoryFfiNoIsolate);
       controller = AppController(
         repository: GiftMindRepository.create(dbHelper: dbHelper),
         clock: () => DateTime(2026, 12, 3),
@@ -45,6 +45,7 @@ void main() {
         find.byKey(const ValueKey('occasion_title_field')),
         'Friendsgiving',
       );
+      await tester.ensureVisible(find.text('Custom'));
       await tester.tap(find.text('Custom'));
       await tester.pump();
       await tester.enterText(

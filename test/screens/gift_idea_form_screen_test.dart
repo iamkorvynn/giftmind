@@ -17,7 +17,7 @@ void main() {
     late int personId;
 
     setUp(() async {
-      dbHelper = DatabaseHelper.inMemory(databaseFactoryFfi);
+      dbHelper = DatabaseHelper.inMemory(databaseFactoryFfiNoIsolate);
       controller = AppController(
         repository: GiftMindRepository.create(dbHelper: dbHelper),
         clock: () => DateTime(2026, 12, 3),
