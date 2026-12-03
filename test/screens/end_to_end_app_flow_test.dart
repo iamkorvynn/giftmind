@@ -57,7 +57,8 @@ void main() {
       await tester.pump();
       await tester.tap(find.byKey(const ValueKey('person_save_button')));
       await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pump();
 
       expect(controller.people.length, 1);
       expect(find.text('Maya Lin'), findsOneWidget);
