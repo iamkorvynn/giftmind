@@ -70,10 +70,7 @@ class GiftIdeaCard extends StatelessWidget {
                         if (personName != null || occasionTitle != null) ...[
                           const SizedBox(height: 2),
                           Text(
-                            [
-                              if (personName != null) personName!,
-                              if (occasionTitle != null) occasionTitle!,
-                            ].join(' • '),
+                            [?personName, ?occasionTitle].join(' • '),
                             style: Theme.of(context)
                                 .textTheme
                                 .bodySmall
