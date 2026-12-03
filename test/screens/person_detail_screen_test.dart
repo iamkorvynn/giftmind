@@ -59,7 +59,8 @@ void main() {
       expect(find.text('Loves ceramics'), findsOneWidget);
       expect(find.text(r'Remaining: $100.00'), findsOneWidget);
 
-      await tester.ensureVisible(find.text('Mark Bought'));
+      await tester.scrollUntilVisible(find.text('Mark Bought'), 200);
+      await tester.pump();
       await tester.tap(find.text('Mark Bought'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 100));
@@ -93,22 +94,22 @@ void main() {
       );
       await tester.pump();
 
-      await tester.enterText(
-        find.byKey(const ValueKey('person_gift_search_field')),
-        'scarf',
-      );
+      final searchField = find.byKey(const ValueKey('person_gift_search_field'));
+      await tester.scrollUntilVisible(searchField, 200);
+      await tester.pump();
+      await tester.enterText(searchField, 'scarf');
       await tester.pump();
 
       expect(find.text('Silk Scarf'), findsOneWidget);
       expect(find.text('Wool Gloves'), findsNothing);
 
-      await tester.enterText(
-        find.byKey(const ValueKey('person_gift_search_field')),
-        '',
-      );
+      await tester.enterText(searchField, '');
       await tester.pump();
 
-      await tester.tap(find.widgetWithText(FilterChip, 'Bought'));
+      final boughtChip = find.widgetWithText(FilterChip, 'Bought');
+      await tester.ensureVisible(boughtChip);
+      await tester.pump();
+      await tester.tap(boughtChip);
       await tester.pump();
       expect(find.text('Wool Gloves'), findsOneWidget);
       expect(find.text('Silk Scarf'), findsNothing);
