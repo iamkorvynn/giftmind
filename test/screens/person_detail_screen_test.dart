@@ -66,8 +66,12 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
 
       expect(controller.gifts.first.status, GiftStatus.bought);
-      expect(find.text(r'Over budget by $20.00'), findsOneWidget);
       expect(find.text('Mark Given'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text(r'Over budget by $20.00'),
+        -200,
+      );
+      expect(find.text(r'Over budget by $20.00'), findsOneWidget);
     });
 
     testWidgets('filters gift ideas by search text and status', (tester) async {
