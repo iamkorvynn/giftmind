@@ -9,7 +9,7 @@ void main() {
   sqfliteFfiInit();
 
   testWidgets('GiftMindApp starts empty with all five navigation tabs', (tester) async {
-    final dbHelper = DatabaseHelper.inMemory(databaseFactoryFfi);
+    final dbHelper = DatabaseHelper.inMemory(databaseFactoryFfiNoIsolate);
     final repo = GiftMindRepository.create(dbHelper: dbHelper);
     final controller = AppController(
       repository: repo,
