@@ -46,6 +46,7 @@ void main() {
         'Friendsgiving',
       );
       await tester.ensureVisible(find.text('Custom'));
+      await tester.pump();
       await tester.tap(find.text('Custom'));
       await tester.pump();
       await tester.enterText(
@@ -53,7 +54,8 @@ void main() {
         '80',
       );
 
-      await tester.ensureVisible(find.byKey(const ValueKey('occasion_save_button')));
+      await tester.drag(find.byType(SingleChildScrollView), const Offset(0, -300));
+      await tester.pump();
       await tester.tap(find.byKey(const ValueKey('occasion_save_button')));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 100));
