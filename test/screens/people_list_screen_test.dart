@@ -71,7 +71,10 @@ void main() {
       );
       await tester.pump();
 
-      await tester.tap(find.widgetWithText(FilterChip, 'Mentor'));
+      final mentorChip = find.widgetWithText(FilterChip, 'Mentor');
+      await tester.ensureVisible(mentorChip);
+      await tester.pump();
+      await tester.tap(mentorChip);
       await tester.pump();
       expect(find.text('Marcus Cole'), findsOneWidget);
       expect(find.text('Alice Vance'), findsNothing);
