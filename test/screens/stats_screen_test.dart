@@ -34,8 +34,9 @@ void main() {
       );
       await tester.pump();
 
-      expect(find.text('No gifts given yet'), findsOneWidget);
       expect(find.text('0'), findsWidgets);
+      await tester.scrollUntilVisible(find.text('No gifts given yet'), 200);
+      expect(find.text('No gifts given yet'), findsOneWidget);
     });
 
     testWidgets('shows monthly breakdown and excludes zero-price gifts from average', (tester) async {
@@ -66,6 +67,7 @@ void main() {
 
       expect(find.text('2'), findsOneWidget);
       expect(find.text(r'$60.00'), findsWidgets);
+      await tester.scrollUntilVisible(find.text('Dec 2026'), 200);
       expect(find.text('Dec 2026'), findsOneWidget);
       expect(find.text('2 gifts given'), findsOneWidget);
     });
