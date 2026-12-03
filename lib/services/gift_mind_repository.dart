@@ -24,18 +24,13 @@ import 'reminder_service.dart';
 /// and local reminder scheduling.
 class GiftMindRepository {
   GiftMindRepository({
-    required DatabaseHelper dbHelper,
-    required PersonDao personDao,
-    required OccasionDao occasionDao,
-    required GiftIdeaDao giftIdeaDao,
-    required SettingsDao settingsDao,
-    required ReminderService reminderService,
-  })  : _dbHelper = dbHelper,
-        _personDao = personDao,
-        _occasionDao = occasionDao,
-        _giftIdeaDao = giftIdeaDao,
-        _settingsDao = settingsDao,
-        _reminderService = reminderService;
+    required this._dbHelper,
+    required this._personDao,
+    required this._occasionDao,
+    required this._giftIdeaDao,
+    required this._settingsDao,
+    required this._reminderService,
+  });
 
   factory GiftMindRepository.create({
     DatabaseHelper? dbHelper,
