@@ -70,6 +70,7 @@ void main() {
       await tester.scrollUntilVisible(
         find.text(r'Over budget by $20.00'),
         -200,
+        scrollable: find.byType(Scrollable).first,
       );
       expect(find.text(r'Over budget by $20.00'), findsOneWidget);
     });
