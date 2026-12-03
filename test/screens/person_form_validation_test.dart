@@ -60,13 +60,13 @@ void main() {
           find.byKey(const ValueKey('person_name_field')),
           'Person $preset',
         );
-        final chip = find.widgetWithText(ChoiceChip, preset);
-        await tester.ensureVisible(chip);
-        await tester.pump();
-        await tester.tap(chip);
+        await tester.tap(find.text(preset));
         await tester.pump();
 
-        await tester.ensureVisible(find.byKey(const ValueKey('person_save_button')));
+        await tester.drag(
+          find.byType(SingleChildScrollView),
+          const Offset(0, -300),
+        );
         await tester.pump();
         await tester.tap(find.byKey(const ValueKey('person_save_button')));
         await tester.pump();
