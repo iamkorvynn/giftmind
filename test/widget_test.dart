@@ -3,6 +3,7 @@ import 'package:giftmind/app.dart';
 import 'package:giftmind/data/database_helper.dart';
 import 'package:giftmind/services/gift_mind_repository.dart';
 import 'package:giftmind/state/app_controller.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 void main() {
