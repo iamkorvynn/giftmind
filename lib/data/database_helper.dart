@@ -7,10 +7,9 @@ import '../utils/app_constants.dart';
 class DatabaseHelper {
   DatabaseHelper({
     DatabaseFactory? factory,
-    String? customPath,
+    this.customPath,
     this.singleInstance = true,
-  })  : _factory = factory ?? databaseFactory,
-        _customPath = customPath;
+  }) : _factory = factory ?? databaseFactory;
 
   /// Creates an isolated in-memory database helper for automated tests.
   factory DatabaseHelper.inMemory(DatabaseFactory ffiFactory) {
@@ -22,7 +21,7 @@ class DatabaseHelper {
   }
 
   final DatabaseFactory _factory;
-  final String? _customPath;
+  final String? customPath;
   final bool singleInstance;
 
   Database? _db;
@@ -33,7 +32,7 @@ class DatabaseHelper {
     if (existing != null && existing.isOpen) {
       return existing;
     }
-    final dbPath = _customPath ??
+    final dbPath = customPath ??
         p.join(await _factory.getDatabasesPath(), AppConstants.databaseName);
     _db = await _factory.openDatabase(
       dbPath,
