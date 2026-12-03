@@ -25,7 +25,7 @@ void main() {
       });
     }
 
-    const clampCases = [
+    final clampCases = [
       (2026, 2, 30, DateTime(2026, 2, 28)),
       (2028, 2, 30, DateTime(2028, 2, 29)),
       (2026, 4, 31, DateTime(2026, 4, 30)),
