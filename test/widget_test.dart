@@ -1,30 +1,33 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
-
-import 'package:giftmind/main.dart';
+import 'package:giftmind/app.dart';
+import 'package:giftmind/data/database_helper.dart';
+import 'package:giftmind/services/gift_mind_repository.dart';
+import 'package:giftmind/state/app_controller.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  sqfliteFfiInit();
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+  testWidgets('GiftMindApp starts empty with all five navigation tabs', (tester) async {
+    final dbHelper = DatabaseHelper.inMemory(databaseFactoryFfi);
+    final repo = GiftMindRepository.create(dbHelper: dbHelper);
+    final controller = AppController(
+      repository: repo,
+      clock: () => DateTime(2026, 12, 3, 10, 0),
+    );
+    await controller.initialize();
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
+    await tester.pumpWidget(GiftMindApp(controller: controller));
     await tester.pump();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.text('GiftMind'), findsOneWidget);
+    expect(find.text('Your gift planner is empty'), findsOneWidget);
+    expect(find.text('Home'), findsOneWidget);
+    expect(find.text('People'), findsOneWidget);
+    expect(find.text('Upcoming'), findsOneWidget);
+    expect(find.text('Stats'), findsOneWidget);
+    expect(find.text('Settings'), findsOneWidget);
+
+    await dbHelper.close();
   });
 }
