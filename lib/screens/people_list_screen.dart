@@ -64,6 +64,7 @@ class PeopleListScreen extends StatelessWidget {
           ),
           floatingActionButton: FloatingActionButton.extended(
             key: const ValueKey('add_person_fab'),
+            heroTag: 'people_add_person_fab',
             onPressed: () => _openAddPerson(context),
             icon: const Icon(Icons.person_add_alt_1),
             label: const Text('Add Person'),

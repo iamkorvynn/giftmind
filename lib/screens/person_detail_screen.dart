@@ -153,6 +153,7 @@ class _PersonDetailScreenState extends State<PersonDetailScreen> {
             ],
           ),
           floatingActionButton: FloatingActionButton.extended(
+            heroTag: 'person_detail_add_gift_fab',
             onPressed: () => _openGiftForm(),
             icon: const Icon(Icons.add),
             label: const Text('Add Gift Idea'),

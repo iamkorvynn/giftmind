@@ -132,6 +132,7 @@ class _UpcomingScreenState extends State<UpcomingScreen> {
           ),
           floatingActionButton: FloatingActionButton.extended(
             key: const ValueKey('add_occasion_fab'),
+            heroTag: 'upcoming_add_occasion_fab',
             onPressed: _openAddOccasion,
             icon: const Icon(Icons.event_available),
             label: const Text('Add Occasion'),

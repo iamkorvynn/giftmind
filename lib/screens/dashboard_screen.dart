@@ -79,6 +79,7 @@ class DashboardScreen extends StatelessWidget {
           ),
           floatingActionButton: FloatingActionButton.extended(
             key: const ValueKey('dashboard_add_person_fab'),
+            heroTag: 'dashboard_add_person_fab',
             onPressed: () {
               Navigator.of(context).push(
                 MaterialPageRoute<bool>(
