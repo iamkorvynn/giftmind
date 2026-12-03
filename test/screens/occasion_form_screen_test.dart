@@ -45,7 +45,7 @@ void main() {
         find.byKey(const ValueKey('occasion_title_field')),
         'Friendsgiving',
       );
-      await tester.ensureVisible(find.text('Custom'));
+      await tester.drag(find.byType(SingleChildScrollView), const Offset(0, 400));
       await tester.pump();
       await tester.tap(find.text('Custom'));
       await tester.pump();
