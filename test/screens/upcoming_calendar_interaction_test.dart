@@ -55,7 +55,11 @@ void main() {
       expect(find.text("Aria's Birthday"), findsOneWidget);
       expect(find.text("Liam's Birthday"), findsNothing);
 
-      await tester.scrollUntilVisible(find.text('Show month'), 150);
+      await tester.scrollUntilVisible(
+        find.text('Show month'),
+        150,
+        scrollable: find.byType(Scrollable).last,
+      );
       await tester.pump();
       await tester.tap(find.text('Show month'));
       await tester.pump();
