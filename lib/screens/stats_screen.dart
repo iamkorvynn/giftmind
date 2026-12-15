@@ -1,7 +1,6 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../models/gift_status.dart';
 import '../state/app_controller.dart';
@@ -80,7 +79,7 @@ class StatsScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(11),
                   ),
                   child: const Icon(
-                    PhosphorIconsFill.chartBar,
+                    Icons.bar_chart_rounded,
                     color: AppColors.primary,
                     size: 19,
                   ),
@@ -101,7 +100,7 @@ class StatsScreen extends StatelessWidget {
                       child: AnimatedNumberText(
                         target: stats.totalGiftsGiven.toDouble(),
                         builder: (context, val) => StatMetricCard(
-                          icon: PhosphorIconsRegular.gift,
+                          icon: Icons.card_giftcard_outlined,
                           label: 'Total Gifts Given',
                           value: '${val.round()}',
                           accentColor: AppColors.tertiary,
@@ -113,7 +112,7 @@ class StatsScreen extends StatelessWidget {
                       child: AnimatedNumberText(
                         target: stats.totalSpentGiven,
                         builder: (context, val) => StatMetricCard(
-                          icon: PhosphorIconsRegular.wallet,
+                          icon: Icons.account_balance_wallet_outlined,
                           label: 'Total Spent (Given)',
                           value: CurrencyUtils.format(val, symbol: currency),
                           accentColor: AppColors.primary,
@@ -134,7 +133,7 @@ class StatsScreen extends StatelessWidget {
                       child: AnimatedNumberText(
                         target: stats.totalPeopleTracked.toDouble(),
                         builder: (context, val) => StatMetricCard(
-                          icon: PhosphorIconsRegular.users,
+                          icon: Icons.people_outline_rounded,
                           label: 'People Tracked',
                           value: '${val.round()}',
                           accentColor: AppColors.secondary,
@@ -146,7 +145,7 @@ class StatsScreen extends StatelessWidget {
                       child: AnimatedNumberText(
                         target: stats.upcomingOccasions30Days.toDouble(),
                         builder: (context, val) => StatMetricCard(
-                          icon: PhosphorIconsRegular.calendarCheck,
+                          icon: Icons.event_available_rounded,
                           label: 'Upcoming (30 Days)',
                           value: '${val.round()}',
                           accentColor: AppColors.primaryDark,
@@ -162,7 +161,7 @@ class StatsScreen extends StatelessWidget {
                 child: AnimatedNumberText(
                   target: stats.averageGiftPrice,
                   builder: (context, val) => StatMetricCard(
-                    icon: PhosphorIconsRegular.chartLineUp,
+                    icon: Icons.trending_up_rounded,
                     label: 'Average Gift Price',
                     value: CurrencyUtils.format(val, symbol: currency),
                     accentColor: AppColors.ideaBadge,
@@ -341,7 +340,7 @@ class StatsScreen extends StatelessWidget {
                         Row(
                           children: [
                             const Icon(
-                              PhosphorIconsRegular.calendarPlus,
+                              Icons.event_note_rounded,
                               size: 20,
                               color: AppColors.primary,
                             ),
@@ -398,7 +397,7 @@ class StatsScreen extends StatelessWidget {
               const SizedBox(height: 10),
               if (stats.giftsPerMonth.isEmpty)
                 const EmptyStateCard(
-                  icon: PhosphorIconsRegular.chartBar,
+                  icon: Icons.bar_chart_outlined,
                   title: 'No gifts given yet',
                   subtitle:
                       'When you mark a gift as Given, monthly gift counts and spending appear here.',
@@ -418,7 +417,7 @@ class StatsScreen extends StatelessWidget {
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: const Icon(
-                              PhosphorIconsRegular.calendarCheck,
+                              Icons.event_available_rounded,
                               size: 18,
                               color: AppColors.tertiary,
                             ),
@@ -664,7 +663,7 @@ class _ForecastTile extends StatelessWidget {
           Row(
             children: [
               Icon(
-                PhosphorIconsRegular.confetti,
+                Icons.celebration_outlined,
                 size: 13,
                 color: AppColors.adaptiveTextSecondary(context),
               ),

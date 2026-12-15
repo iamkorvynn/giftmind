@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../models/gift_idea.dart';
 import '../models/gift_status.dart';
@@ -242,7 +241,7 @@ class _GiftIdeaFormScreenState extends State<GiftIdeaFormScreen> {
                 decoration: const InputDecoration(
                   labelText: 'Gift title *',
                   hintText: 'e.g. Pour-over Coffee Kettle',
-                  prefixIcon: Icon(PhosphorIconsRegular.gift, size: 20),
+                  prefixIcon: Icon(Icons.card_giftcard_outlined, size: 20),
                 ),
                 validator: (v) =>
                     Validators.requiredText(v, fieldName: 'Gift title'),
@@ -257,7 +256,7 @@ class _GiftIdeaFormScreenState extends State<GiftIdeaFormScreen> {
                   labelText: 'Estimated price ($currency)',
                   hintText: 'Leave blank for no price',
                   prefixIcon:
-                      const Icon(PhosphorIconsRegular.currencyDollar, size: 20),
+                      const Icon(Icons.payments_outlined, size: 20),
                 ),
                 validator: (v) =>
                     Validators.optionalNonNegativeAmount(v, fieldName: 'Price'),
@@ -269,7 +268,7 @@ class _GiftIdeaFormScreenState extends State<GiftIdeaFormScreen> {
                 decoration: const InputDecoration(
                   labelText: 'Store or link (optional)',
                   hintText: 'e.g. Local Bookstore or https://...',
-                  prefixIcon: Icon(PhosphorIconsRegular.link, size: 20),
+                  prefixIcon: Icon(Icons.link_rounded, size: 20),
                 ),
               ),
               const SizedBox(height: 14),
@@ -278,7 +277,7 @@ class _GiftIdeaFormScreenState extends State<GiftIdeaFormScreen> {
                 initialValue: safeOccasionId,
                 decoration: const InputDecoration(
                   labelText: 'Occasion (optional)',
-                  prefixIcon: Icon(PhosphorIconsRegular.calendarHeart, size: 20),
+                  prefixIcon: Icon(Icons.event_outlined, size: 20),
                 ),
                 items: [
                   const DropdownMenuItem<int?>(
@@ -361,9 +360,9 @@ class _GiftIdeaFormScreenState extends State<GiftIdeaFormScreen> {
                     decoration: const InputDecoration(
                       labelText: 'Date given',
                       prefixIcon:
-                          Icon(PhosphorIconsRegular.calendarCheck, size: 20),
+                          Icon(Icons.event_available_rounded, size: 20),
                       suffixIcon:
-                          Icon(PhosphorIconsRegular.calendar, size: 18),
+                          Icon(Icons.calendar_today_rounded, size: 18),
                     ),
                     child: Text(DateTimeUtils.formatFullDate(_givenDate)),
                   ),
@@ -385,7 +384,7 @@ class _GiftIdeaFormScreenState extends State<GiftIdeaFormScreen> {
               FilledButton.icon(
                 key: const ValueKey('gift_save_button'),
                 onPressed: _isSaving ? null : _save,
-                icon: const Icon(PhosphorIconsBold.check, size: 18),
+                icon: const Icon(Icons.check_rounded, size: 18),
                 label: Text(
                   _isSaving
                       ? 'Saving...'
@@ -492,20 +491,20 @@ class _JourneyNodeButton extends StatelessWidget {
       GiftStatus.idea => (
           AppColors.ideaBadge,
           AppColors.ideaContainer,
-          PhosphorIconsRegular.lightbulb,
-          PhosphorIconsFill.lightbulb,
+          Icons.lightbulb_outline_rounded,
+          Icons.lightbulb_rounded,
         ),
       GiftStatus.bought => (
           AppColors.boughtBadge,
           AppColors.boughtContainer,
-          PhosphorIconsRegular.shoppingBag,
-          PhosphorIconsFill.shoppingBag,
+          Icons.shopping_bag_outlined,
+          Icons.shopping_bag_rounded,
         ),
       GiftStatus.given => (
           AppColors.givenBadge,
           AppColors.givenContainer,
-          PhosphorIconsRegular.gift,
-          PhosphorIconsFill.gift,
+          Icons.card_giftcard_outlined,
+          Icons.card_giftcard_rounded,
         ),
     };
 

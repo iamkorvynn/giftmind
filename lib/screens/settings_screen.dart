@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../state/app_controller.dart';
 import '../theme/app_colors.dart';
@@ -77,7 +76,7 @@ class SettingsScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(11),
                   ),
                   child: const Icon(
-                    PhosphorIconsFill.gearSix,
+                    Icons.settings_rounded,
                     color: AppColors.primary,
                     size: 19,
                   ),
@@ -96,7 +95,7 @@ class SettingsScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const _SettingsGroupHeader(
-                      icon: PhosphorIconsFill.bellRinging,
+                      icon: Icons.notifications_active_rounded,
                       iconColor: AppColors.secondary,
                       title: 'REMINDERS',
                     ),
@@ -114,7 +113,7 @@ class SettingsScreen extends StatelessWidget {
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               child: const Icon(
-                                PhosphorIconsRegular.bell,
+                                Icons.notifications_outlined,
                                 color: AppColors.secondary,
                                 size: 20,
                               ),
@@ -144,7 +143,7 @@ class SettingsScreen extends StatelessWidget {
                               decoration: const InputDecoration(
                                 labelText: 'Reminder lead time',
                                 prefixIcon: Icon(
-                                  PhosphorIconsRegular.calendarPlus,
+                                  Icons.event_note_rounded,
                                   size: 20,
                                 ),
                               ),
@@ -176,7 +175,7 @@ class SettingsScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const _SettingsGroupHeader(
-                      icon: PhosphorIconsFill.palette,
+                      icon: Icons.palette_rounded,
                       iconColor: AppColors.primary,
                       title: 'PREFERENCES',
                     ),
@@ -196,7 +195,7 @@ class SettingsScreen extends StatelessWidget {
                           decoration: const InputDecoration(
                             labelText: 'Currency symbol',
                             prefixIcon: Icon(
-                              PhosphorIconsRegular.currencyCircleDollar,
+                              Icons.currency_exchange_rounded,
                               size: 20,
                             ),
                           ),
@@ -222,7 +221,7 @@ class SettingsScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const _SettingsGroupHeader(
-                      icon: PhosphorIconsFill.database,
+                      icon: Icons.storage_rounded,
                       iconColor: AppColors.tertiary,
                       title: 'DATA & STORAGE',
                     ),
@@ -248,7 +247,7 @@ class SettingsScreen extends StatelessWidget {
                               ),
                               onPressed: () => _confirmClearAll(context),
                               icon: const Icon(
-                                PhosphorIconsRegular.trash,
+                                Icons.delete_outline_rounded,
                                 size: 18,
                               ),
                               label: const Text('Clear All Data'),
@@ -267,7 +266,7 @@ class SettingsScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const _SettingsGroupHeader(
-                      icon: PhosphorIconsFill.heart,
+                      icon: Icons.favorite_rounded,
                       iconColor: AppColors.secondary,
                       title: 'ABOUT GIFTMIND',
                     ),
@@ -282,7 +281,7 @@ class SettingsScreen extends StatelessWidget {
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: const Icon(
-                            PhosphorIconsFill.gift,
+                            Icons.card_giftcard_rounded,
                             color: AppColors.primary,
                             size: 20,
                           ),

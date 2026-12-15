@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../models/occasion.dart';
 import '../models/occasion_type.dart';
@@ -182,7 +181,7 @@ class _OccasionFormScreenState extends State<OccasionFormScreen> {
                 decoration: const InputDecoration(
                   labelText: 'Occasion title *',
                   hintText: 'e.g. Mom & Dad Anniversary',
-                  prefixIcon: Icon(PhosphorIconsRegular.confetti, size: 20),
+                  prefixIcon: Icon(Icons.celebration_outlined, size: 20),
                 ),
                 validator: (v) =>
                     Validators.requiredText(v, fieldName: 'Occasion title'),
@@ -205,7 +204,7 @@ class _OccasionFormScreenState extends State<OccasionFormScreen> {
                             shape: BoxShape.circle,
                           ),
                           child: const Icon(
-                            PhosphorIconsFill.calendar,
+                            Icons.calendar_month_rounded,
                             color: AppColors.secondary,
                             size: 20,
                           ),
@@ -253,7 +252,7 @@ class _OccasionFormScreenState extends State<OccasionFormScreen> {
                         ),
                         if (!_isAutoBirthday)
                           Icon(
-                            PhosphorIconsRegular.caretRight,
+                            Icons.chevron_right_rounded,
                             size: 18,
                             color: textSecondary,
                           ),
@@ -268,7 +267,7 @@ class _OccasionFormScreenState extends State<OccasionFormScreen> {
                 initialValue: safePersonId,
                 decoration: const InputDecoration(
                   labelText: 'Person (optional)',
-                  prefixIcon: Icon(PhosphorIconsRegular.user, size: 20),
+                  prefixIcon: Icon(Icons.person_outline_rounded, size: 20),
                 ),
                 items: [
                   const DropdownMenuItem<int?>(
@@ -295,7 +294,7 @@ class _OccasionFormScreenState extends State<OccasionFormScreen> {
                   labelText: 'Planned budget ($currency)',
                   hintText: '0.00',
                   prefixIcon:
-                      const Icon(PhosphorIconsRegular.wallet, size: 20),
+                      const Icon(Icons.account_balance_wallet_outlined, size: 20),
                 ),
                 validator: (v) => Validators.optionalNonNegativeAmount(
                   v,
@@ -318,7 +317,7 @@ class _OccasionFormScreenState extends State<OccasionFormScreen> {
               FilledButton.icon(
                 key: const ValueKey('occasion_save_button'),
                 onPressed: _isSaving ? null : _save,
-                icon: const Icon(PhosphorIconsBold.check, size: 18),
+                icon: const Icon(Icons.check_rounded, size: 18),
                 label: Text(
                   _isSaving
                       ? 'Saving...'
@@ -352,16 +351,16 @@ class _OccasionTypeTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final (regularIcon, filledIcon) = switch (type) {
       OccasionType.birthday => (
-          PhosphorIconsRegular.cake,
-          PhosphorIconsFill.cake,
+          Icons.cake_outlined,
+          Icons.cake_rounded,
         ),
       OccasionType.anniversary => (
-          PhosphorIconsRegular.heart,
-          PhosphorIconsFill.heart,
+          Icons.favorite_outline_rounded,
+          Icons.favorite_rounded,
         ),
       OccasionType.custom => (
-          PhosphorIconsRegular.confetti,
-          PhosphorIconsFill.confetti,
+          Icons.celebration_outlined,
+          Icons.celebration_rounded,
         ),
     };
 

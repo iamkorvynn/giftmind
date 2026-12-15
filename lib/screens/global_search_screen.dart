@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../models/gift_idea.dart';
 import '../models/gift_status.dart';
@@ -122,13 +121,13 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
                   decoration: InputDecoration(
                     hintText: 'Search people, gifts, occasions...',
                     prefixIcon: const Icon(
-                      PhosphorIconsRegular.magnifyingGlass,
+                      Icons.search_rounded,
                       size: 20,
                     ),
                     suffixIcon: _query.isNotEmpty
                         ? IconButton(
                             tooltip: 'Clear search',
-                            icon: const Icon(PhosphorIconsRegular.x, size: 18),
+                            icon: const Icon(Icons.close_rounded, size: 18),
                             onPressed: () {
                               _searchController.clear();
                               setState(() => _query = '');
@@ -190,7 +189,7 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
                             for (final recent in _recentQueries) ...[
                               ActionChip(
                                 avatar: const Icon(
-                                  PhosphorIconsRegular.clockCounterClockwise,
+                                  Icons.history_rounded,
                                   size: 15,
                                 ),
                                 label: Text(recent),
@@ -240,7 +239,7 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
                         matchingGifts.isEmpty &&
                         matchingOccasions.isEmpty)
                       const EmptyStateCard(
-                        icon: PhosphorIconsRegular.magnifyingGlassMinus,
+                        icon: Icons.search_off_rounded,
                         title: 'No results found',
                         subtitle:
                             'Try another name, gift title, store, or status filter.',

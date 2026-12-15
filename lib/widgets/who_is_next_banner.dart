@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../models/occasion_type.dart';
 import '../models/upcoming_occasion_item.dart';
@@ -51,7 +50,7 @@ class WhoIsNextBanner extends StatelessWidget {
                 shape: BoxShape.circle,
               ),
               child: const Icon(
-                PhosphorIconsFill.gift,
+                Icons.card_giftcard_rounded,
                 color: AppColors.primary,
                 size: 26,
               ),
@@ -91,9 +90,9 @@ class WhoIsNextBanner extends StatelessWidget {
     final hasAge = item.turningAge != null && item.turningAge! > 0;
     final initials = item.person?.initials ?? item.occasion.title.substring(0, 1).toUpperCase();
     final occasionIcon = switch (item.occasion.type) {
-      OccasionType.birthday => PhosphorIconsFill.cake,
-      OccasionType.anniversary => PhosphorIconsFill.heart,
-      OccasionType.custom => PhosphorIconsFill.confetti,
+      OccasionType.birthday => Icons.cake_rounded,
+      OccasionType.anniversary => Icons.favorite_rounded,
+      OccasionType.custom => Icons.celebration_rounded,
     };
 
     return ScaleTap(
@@ -261,7 +260,7 @@ class WhoIsNextBanner extends StatelessWidget {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Icon(
-                              PhosphorIconsFill.confetti,
+                              Icons.celebration_rounded,
                               size: 14,
                               color: item.isToday
                                   ? Colors.white

@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../models/person.dart';
 import '../state/app_controller.dart';
@@ -103,7 +102,7 @@ class _PeopleListScreenState extends State<PeopleListScreen> {
                     borderRadius: BorderRadius.circular(11),
                   ),
                   child: const Icon(
-                    PhosphorIconsFill.users,
+                    Icons.people_rounded,
                     color: AppColors.primary,
                     size: 19,
                   ),
@@ -117,7 +116,7 @@ class _PeopleListScreenState extends State<PeopleListScreen> {
             key: const ValueKey('add_person_fab'),
             heroTag: 'people_add_person_fab',
             onPressed: () => _openAddPerson(context),
-            icon: const Icon(PhosphorIconsRegular.userPlus, size: 20),
+            icon: const Icon(Icons.person_add_alt_1_rounded, size: 20),
             label: const Text('Add Person'),
           ),
           body: Column(
@@ -129,7 +128,7 @@ class _PeopleListScreenState extends State<PeopleListScreen> {
                   decoration: InputDecoration(
                     hintText: 'Search people by name...',
                     prefixIcon: const Icon(
-                      PhosphorIconsRegular.magnifyingGlass,
+                      Icons.search_rounded,
                       size: 20,
                     ),
                     border: OutlineInputBorder(
@@ -189,7 +188,7 @@ class _PeopleListScreenState extends State<PeopleListScreen> {
                     ActionChip(
                       key: const ValueKey('people_sort_chip'),
                       avatar: const Icon(
-                        PhosphorIconsRegular.sortAscending,
+                        Icons.sort_rounded,
                         size: 16,
                         color: AppColors.primary,
                       ),
@@ -224,7 +223,7 @@ class _PeopleListScreenState extends State<PeopleListScreen> {
                         children: [
                           StaggeredEntrance(
                             child: EmptyStateCard(
-                              icon: PhosphorIconsRegular.usersThree,
+                              icon: Icons.groups_outlined,
                               title: widget.controller.people.isEmpty
                                   ? 'No people added yet'
                                   : 'No people match your filter',

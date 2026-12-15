@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../models/gift_idea.dart';
 import '../models/gift_status.dart';
@@ -166,12 +165,12 @@ class _PersonDetailScreenState extends State<PersonDetailScreen> {
             actions: [
               IconButton(
                 tooltip: 'Edit person',
-                icon: const Icon(PhosphorIconsRegular.pencilSimple),
+                icon: const Icon(Icons.edit_outlined),
                 onPressed: () => _editPerson(person),
               ),
               IconButton(
                 tooltip: 'Delete person',
-                icon: const Icon(PhosphorIconsRegular.trash),
+                icon: const Icon(Icons.delete_outline_rounded),
                 onPressed: () => _deletePerson(person),
               ),
             ],
@@ -179,7 +178,7 @@ class _PersonDetailScreenState extends State<PersonDetailScreen> {
           floatingActionButton: FloatingActionButton.extended(
             heroTag: 'person_detail_add_gift_fab',
             onPressed: () => _openGiftForm(),
-            icon: const Icon(PhosphorIconsRegular.plus, size: 20),
+            icon: const Icon(Icons.add_rounded, size: 20),
             label: const Text('Add Gift Idea'),
           ),
           body: ListView(
@@ -281,7 +280,7 @@ class _PersonDetailScreenState extends State<PersonDetailScreen> {
                                             mainAxisSize: MainAxisSize.min,
                                             children: [
                                               const Icon(
-                                                PhosphorIconsFill.cake,
+                                                Icons.cake_rounded,
                                                 size: 14,
                                                 color: AppColors.primary,
                                               ),
@@ -341,7 +340,7 @@ class _PersonDetailScreenState extends State<PersonDetailScreen> {
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
                                         const Icon(
-                                          PhosphorIconsFill.confetti,
+                                          Icons.celebration_rounded,
                                           size: 13,
                                           color: Colors.white,
                                         ),
@@ -380,7 +379,7 @@ class _PersonDetailScreenState extends State<PersonDetailScreen> {
                           Row(
                             children: [
                               const Icon(
-                                PhosphorIconsRegular.notePencil,
+                                Icons.edit_note_rounded,
                                 size: 16,
                                 color: AppColors.primary,
                               ),
@@ -445,7 +444,7 @@ class _PersonDetailScreenState extends State<PersonDetailScreen> {
                 decoration: const InputDecoration(
                   hintText: 'Search gift ideas, stores, notes...',
                   prefixIcon: Icon(
-                    PhosphorIconsRegular.magnifyingGlass,
+                    Icons.search_rounded,
                     size: 20,
                   ),
                 ),
@@ -480,7 +479,7 @@ class _PersonDetailScreenState extends State<PersonDetailScreen> {
               const SizedBox(height: 12),
               if (filteredGifts.isEmpty)
                 EmptyStateCard(
-                  icon: PhosphorIconsRegular.gift,
+                  icon: Icons.card_giftcard_outlined,
                   title: 'No matching gift ideas',
                   subtitle: _giftSearchQuery.isNotEmpty ||
                           _giftStatusFilter != null
@@ -540,17 +539,17 @@ class _PersonOccasionCard extends StatelessWidget {
     );
     final (icon, iconColor, bg) = switch (occasion.type) {
       OccasionType.birthday => (
-          PhosphorIconsFill.cake,
+          Icons.cake_rounded,
           AppColors.primaryDark,
           AppColors.primaryContainer,
         ),
       OccasionType.anniversary => (
-          PhosphorIconsFill.heart,
+          Icons.favorite_rounded,
           AppColors.secondary,
           AppColors.secondaryContainer,
         ),
       OccasionType.custom => (
-          PhosphorIconsFill.confetti,
+          Icons.celebration_rounded,
           AppColors.tertiary,
           AppColors.tertiaryContainer,
         ),
@@ -582,13 +581,13 @@ class _PersonOccasionCard extends StatelessWidget {
               children: [
                 IconButton(
                   tooltip: 'Edit occasion',
-                  icon: const Icon(PhosphorIconsRegular.pencilSimple, size: 19),
+                  icon: const Icon(Icons.edit_outlined, size: 19),
                   onPressed: onEdit,
                 ),
                 if (onDelete != null)
                   IconButton(
                     tooltip: 'Delete occasion',
-                    icon: const Icon(PhosphorIconsRegular.trash, size: 19),
+                    icon: const Icon(Icons.delete_outline_rounded, size: 19),
                     onPressed: onDelete,
                   ),
               ],

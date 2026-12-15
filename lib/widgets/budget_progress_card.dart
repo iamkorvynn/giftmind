@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../models/budget_summary.dart';
 import '../theme/app_colors.dart';
@@ -54,7 +53,7 @@ class BudgetProgressCard extends StatelessWidget {
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(
-                    PhosphorIconsRegular.wallet,
+                    Icons.account_balance_wallet_outlined,
                     size: 18,
                     color: AppColors.onSecondaryContainer,
                   ),
@@ -158,7 +157,7 @@ class BudgetProgressCard extends StatelessWidget {
                   child: Row(
                     children: [
                       const Icon(
-                        PhosphorIconsFill.warning,
+                        Icons.warning_amber_rounded,
                         size: 17,
                         color: AppColors.warning,
                       ),

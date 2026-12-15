@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../models/budget_summary.dart';
 import '../models/person.dart';
@@ -183,7 +182,7 @@ class PersonCard extends StatelessWidget {
                         minHeight: 32,
                       ),
                       icon: Icon(
-                        PhosphorIconsRegular.trash,
+                        Icons.delete_outline_rounded,
                         size: 18,
                         color: textMuted,
                       ),

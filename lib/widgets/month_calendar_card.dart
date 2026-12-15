@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../models/upcoming_occasion_item.dart';
 import '../theme/app_colors.dart';
@@ -62,7 +61,7 @@ class MonthCalendarCard extends StatelessWidget {
                 IconButton(
                   tooltip: 'Previous month',
                   onPressed: onPreviousMonth,
-                  icon: const Icon(PhosphorIconsRegular.caretLeft, size: 20),
+                  icon: const Icon(Icons.chevron_left_rounded, size: 20),
                 ),
                 AnimatedSwitcher(
                   duration: AppMotion.enabled(context)
@@ -79,7 +78,7 @@ class MonthCalendarCard extends StatelessWidget {
                 IconButton(
                   tooltip: 'Next month',
                   onPressed: onNextMonth,
-                  icon: const Icon(PhosphorIconsRegular.caretRight, size: 20),
+                  icon: const Icon(Icons.chevron_right_rounded, size: 20),
                 ),
               ],
             ),

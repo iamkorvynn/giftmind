@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../models/gift_status.dart';
 import '../theme/app_colors.dart';
@@ -17,17 +16,17 @@ class StatusBadge extends StatelessWidget {
       GiftStatus.idea => (
           AppColors.ideaContainer,
           AppColors.ideaBadge,
-          PhosphorIconsRegular.lightbulb,
+          Icons.lightbulb_outline_rounded,
         ),
       GiftStatus.bought => (
           AppColors.boughtContainer,
           AppColors.boughtBadge,
-          PhosphorIconsRegular.shoppingBag,
+          Icons.shopping_bag_outlined,
         ),
       GiftStatus.given => (
           AppColors.givenContainer,
           AppColors.givenBadge,
-          PhosphorIconsRegular.gift,
+          Icons.card_giftcard_outlined,
         ),
     };
 
@@ -138,20 +137,20 @@ class _JourneyStepPill extends StatelessWidget {
       GiftStatus.idea => (
           AppColors.ideaContainer,
           AppColors.onSecondaryContainer,
-          PhosphorIconsRegular.lightbulb,
-          PhosphorIconsFill.lightbulb,
+          Icons.lightbulb_outline_rounded,
+          Icons.lightbulb_rounded,
         ),
       GiftStatus.bought => (
           AppColors.boughtContainer,
           AppColors.onPrimaryContainer,
-          PhosphorIconsRegular.shoppingBag,
-          PhosphorIconsFill.shoppingBag,
+          Icons.shopping_bag_outlined,
+          Icons.shopping_bag_rounded,
         ),
       GiftStatus.given => (
           AppColors.givenContainer,
           AppColors.onTertiaryContainer,
-          PhosphorIconsRegular.gift,
-          PhosphorIconsFill.gift,
+          Icons.card_giftcard_outlined,
+          Icons.card_giftcard_rounded,
         ),
     };
 

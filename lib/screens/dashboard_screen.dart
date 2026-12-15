@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../models/gift_idea.dart';
 import '../models/gift_status.dart';
@@ -114,7 +113,7 @@ class DashboardScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(11),
                   ),
                   child: const Icon(
-                    PhosphorIconsFill.gift,
+                    Icons.card_giftcard_rounded,
                     color: AppColors.primary,
                     size: 19,
                   ),
@@ -127,7 +126,7 @@ class DashboardScreen extends StatelessWidget {
               IconButton(
                 key: const ValueKey('dashboard_search_button'),
                 tooltip: 'Search people and gifts',
-                icon: const Icon(PhosphorIconsRegular.magnifyingGlass),
+                icon: const Icon(Icons.search_rounded),
                 onPressed: () {
                   Navigator.of(context).push(
                     AppPageRoute<void>(
@@ -139,7 +138,7 @@ class DashboardScreen extends StatelessWidget {
               IconButton(
                 key: const ValueKey('dashboard_settings_button'),
                 tooltip: 'Settings',
-                icon: const Icon(PhosphorIconsRegular.gearSix),
+                icon: const Icon(Icons.settings_outlined),
                 onPressed: () {
                   if (onNavigateTab != null) {
                     onNavigateTab!(4);
@@ -164,7 +163,7 @@ class DashboardScreen extends StatelessWidget {
                 ),
               );
             },
-            icon: const Icon(PhosphorIconsRegular.userPlus, size: 20),
+            icon: const Icon(Icons.person_add_alt_1_rounded, size: 20),
             label: const Text('Add Person'),
           ),
           body: controller.isLoading && !controller.initialized
@@ -199,7 +198,7 @@ class DashboardScreen extends StatelessWidget {
                             child: AnimatedNumberText(
                               target: stats.totalPeopleTracked.toDouble(),
                               builder: (context, val) => StatMetricCard(
-                                icon: PhosphorIconsRegular.users,
+                                icon: Icons.people_outline_rounded,
                                 label: 'People Tracked',
                                 value: '${val.round()}',
                                 accentColor: AppColors.primary,
@@ -211,7 +210,7 @@ class DashboardScreen extends StatelessWidget {
                             child: AnimatedNumberText(
                               target: stats.upcomingOccasions30Days.toDouble(),
                               builder: (context, val) => StatMetricCard(
-                                icon: PhosphorIconsRegular.calendarCheck,
+                                icon: Icons.event_available_rounded,
                                 label: 'Next 30 Days',
                                 value: '${val.round()}',
                                 accentColor: AppColors.secondary,
@@ -223,7 +222,7 @@ class DashboardScreen extends StatelessWidget {
                             child: AnimatedNumberText(
                               target: stats.totalSpentGiven,
                               builder: (context, val) => StatMetricCard(
-                                icon: PhosphorIconsRegular.gift,
+                                icon: Icons.card_giftcard_outlined,
                                 label: 'Total Spent',
                                 value: CurrencyUtils.format(
                                   val,
@@ -297,7 +296,7 @@ class DashboardScreen extends StatelessWidget {
                       StaggeredEntrance(
                         index: 2,
                         child: EmptyStateCard(
-                          icon: PhosphorIconsRegular.confetti,
+                          icon: Icons.celebration_outlined,
                           title: upcomingAll.isEmpty
                               ? 'Your gift planner is empty'
                               : 'Nothing in the next 7 days',

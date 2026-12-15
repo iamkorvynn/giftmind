@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../models/gift_idea.dart';
 import '../models/gift_status.dart';
@@ -46,17 +45,17 @@ class GiftIdeaCard extends StatelessWidget {
       GiftStatus.idea => (
           AppColors.ideaContainer,
           AppColors.ideaBadge,
-          PhosphorIconsRegular.lightbulb,
+          Icons.lightbulb_outline_rounded,
         ),
       GiftStatus.bought => (
           AppColors.boughtContainer,
           AppColors.boughtBadge,
-          PhosphorIconsRegular.shoppingBag,
+          Icons.shopping_bag_outlined,
         ),
       GiftStatus.given => (
           AppColors.givenContainer,
           AppColors.givenBadge,
-          PhosphorIconsRegular.gift,
+          Icons.card_giftcard_outlined,
         ),
     };
 
@@ -130,7 +129,7 @@ class GiftIdeaCard extends StatelessWidget {
                             minHeight: 32,
                           ),
                           icon: Icon(
-                            PhosphorIconsRegular.trash,
+                            Icons.delete_outline_rounded,
                             size: 18,
                             color: textMuted,
                           ),
@@ -164,7 +163,7 @@ class GiftIdeaCard extends StatelessWidget {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Icon(
-                              PhosphorIconsRegular.storefront,
+                              Icons.storefront_outlined,
                               size: 13,
                               color: textSecondary,
                             ),
@@ -197,7 +196,7 @@ class GiftIdeaCard extends StatelessWidget {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             const Icon(
-                              PhosphorIconsFill.checkCircle,
+                              Icons.check_circle_rounded,
                               size: 13,
                               color: AppColors.givenBadge,
                             ),

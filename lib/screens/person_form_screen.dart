@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../models/person.dart';
 import '../models/relationship_type.dart';
@@ -250,7 +249,7 @@ class _PersonFormScreenState extends State<PersonFormScreen> {
                   decoration: const InputDecoration(
                     labelText: 'Name *',
                     hintText: 'e.g. Maya Lin',
-                    prefixIcon: Icon(PhosphorIconsRegular.user, size: 20),
+                    prefixIcon: Icon(Icons.person_outline_rounded, size: 20),
                   ),
                   validator: (v) =>
                       Validators.requiredText(v, fieldName: 'Name'),
@@ -276,7 +275,7 @@ class _PersonFormScreenState extends State<PersonFormScreen> {
                               shape: BoxShape.circle,
                             ),
                             child: const Icon(
-                              PhosphorIconsFill.cake,
+                              Icons.cake_rounded,
                               color: AppColors.secondary,
                               size: 20,
                             ),
@@ -376,7 +375,7 @@ class _PersonFormScreenState extends State<PersonFormScreen> {
                   decoration: const InputDecoration(
                     labelText: 'Custom relationship label *',
                     hintText: 'e.g. Mentor, Neighbor, Cousin',
-                    prefixIcon: Icon(PhosphorIconsRegular.tag, size: 20),
+                    prefixIcon: Icon(Icons.label_outline_rounded, size: 20),
                   ),
                   validator: (v) => Validators.requiredText(
                     v,
@@ -394,7 +393,7 @@ class _PersonFormScreenState extends State<PersonFormScreen> {
                   labelText: 'Planned budget ($currency)',
                   hintText: '0.00',
                   prefixIcon:
-                      const Icon(PhosphorIconsRegular.wallet, size: 20),
+                      const Icon(Icons.account_balance_wallet_outlined, size: 20),
                 ),
                 validator: (v) => Validators.optionalNonNegativeAmount(
                   v,
@@ -417,7 +416,7 @@ class _PersonFormScreenState extends State<PersonFormScreen> {
               FilledButton.icon(
                 key: const ValueKey('person_save_button'),
                 onPressed: _isSaving ? null : _save,
-                icon: const Icon(PhosphorIconsBold.check, size: 18),
+                icon: const Icon(Icons.check_rounded, size: 18),
                 label: Text(
                   _isSaving
                       ? 'Saving...'

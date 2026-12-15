@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../models/occasion_type.dart';
 import '../models/upcoming_occasion_item.dart';
@@ -128,7 +127,7 @@ class _UpcomingScreenState extends State<UpcomingScreen> {
                     borderRadius: BorderRadius.circular(11),
                   ),
                   child: const Icon(
-                    PhosphorIconsFill.calendarHeart,
+                    Icons.event_rounded,
                     color: AppColors.primary,
                     size: 19,
                   ),
@@ -143,8 +142,8 @@ class _UpcomingScreenState extends State<UpcomingScreen> {
                 tooltip: _showCalendar ? 'List view' : 'Calendar view',
                 icon: Icon(
                   _showCalendar
-                      ? PhosphorIconsRegular.listBullets
-                      : PhosphorIconsRegular.calendar,
+                      ? Icons.view_agenda_outlined
+                      : Icons.calendar_today_rounded,
                 ),
                 onPressed: () {
                   setState(() => _showCalendar = !_showCalendar);
@@ -156,7 +155,7 @@ class _UpcomingScreenState extends State<UpcomingScreen> {
             key: const ValueKey('add_occasion_fab'),
             heroTag: 'upcoming_add_occasion_fab',
             onPressed: _openAddOccasion,
-            icon: const Icon(PhosphorIconsRegular.calendarPlus, size: 20),
+            icon: const Icon(Icons.event_note_rounded, size: 20),
             label: const Text('Add Occasion'),
           ),
           body: Column(
@@ -242,7 +241,7 @@ class _UpcomingScreenState extends State<UpcomingScreen> {
                         const SizedBox(height: 8),
                         if (monthMatches.isEmpty)
                           const EmptyStateCard(
-                            icon: PhosphorIconsRegular.calendarX,
+                            icon: Icons.event_busy_rounded,
                             title: 'No occasions on this date',
                             subtitle:
                                 'Select a highlighted day or tap Add Occasion.',
@@ -258,7 +257,7 @@ class _UpcomingScreenState extends State<UpcomingScreen> {
                       ] else if (allFiltered.isEmpty) ...[
                         StaggeredEntrance(
                           child: EmptyStateCard(
-                            icon: PhosphorIconsRegular.confetti,
+                            icon: Icons.celebration_outlined,
                             title: 'No upcoming occasions',
                             subtitle:
                                 'Add people with birthdays or create custom anniversaries and events.',
@@ -331,7 +330,7 @@ class _UpcomingScreenState extends State<UpcomingScreen> {
       trailing: item.occasion.isAutoBirthday
           ? null
           : IconButton(
-              icon: const Icon(PhosphorIconsRegular.trash, size: 18),
+              icon: const Icon(Icons.delete_outline_rounded, size: 18),
               tooltip: 'Delete occasion',
               onPressed: () => _deleteOccasion(item),
             ),
