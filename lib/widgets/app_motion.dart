@@ -1,6 +1,5 @@
 import 'dart:math' as math;
 
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Shared motion durations, curves, and reduced-motion guards for GiftMind.
@@ -58,7 +57,9 @@ class AppPageRoute<T> extends PageRouteBuilder<T> {
 }
 
 /// Staggered card/row entrance (fade + slight rise + subtle scale).
-class StaggeredEntrance extends StatelessWidget {
+/// Uses a [Ticker]-driven [AnimationController] with [Interval] so no
+/// `dart:async.Timer` is left pending if a test disposes the tree early.
+class StaggeredEntrance extends StatefulWidget {
   const StaggeredEntrance({
     super.key,
     required this.child,
@@ -69,29 +70,71 @@ class StaggeredEntrance extends StatelessWidget {
   final int index;
 
   @override
+  State<StaggeredEntrance> createState() => _StaggeredEntranceState();
+}
+
+class _StaggeredEntranceState extends State<StaggeredEntrance>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+  late Animation<double> _opacity;
+  late Animation<Offset> _slide;
+  late Animation<double> _scale;
+  bool _initialized = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final delay = AppMotion.staggerDelay(widget.index);
+    final total = delay + AppMotion.transition;
+    _controller = AnimationController(vsync: this, duration: total);
+    final start = total.inMicroseconds == 0
+        ? 0.0
+        : (delay.inMicroseconds / total.inMicroseconds).clamp(0.0, 0.85);
+    final curved = CurvedAnimation(
+      parent: _controller,
+      curve: Interval(start, 1.0, curve: AppMotion.easeOut),
+    );
+    _opacity = Tween<double>(begin: 0.15, end: 1.0).animate(curved);
+    _slide = Tween<Offset>(
+      begin: const Offset(0, 0.06),
+      end: Offset.zero,
+    ).animate(curved);
+    _scale = Tween<double>(begin: 0.98, end: 1.0).animate(curved);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final enabled = AppMotion.enabled(context);
+    if (!enabled) {
+      _controller.value = 1.0;
+    } else if (!_initialized) {
+      _controller.forward();
+    }
+    _initialized = true;
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     if (!AppMotion.enabled(context)) {
-      return child;
+      return widget.child;
     }
-    return child
-        .animate(delay: AppMotion.staggerDelay(index))
-        .fadeIn(
-          begin: 0.15,
-          duration: AppMotion.transition,
-          curve: AppMotion.easeOut,
-        )
-        .slideY(
-          begin: 0.06,
-          end: 0,
-          duration: AppMotion.transition,
-          curve: AppMotion.easeOut,
-        )
-        .scale(
-          begin: const Offset(0.98, 0.98),
-          end: const Offset(1, 1),
-          duration: AppMotion.transition,
-          curve: AppMotion.easeOut,
-        );
+    return FadeTransition(
+      opacity: _opacity,
+      child: SlideTransition(
+        position: _slide,
+        child: ScaleTransition(
+          scale: _scale,
+          child: widget.child,
+        ),
+      ),
+    );
   }
 }
 
@@ -337,10 +380,46 @@ class _DonutChartPainter extends CustomPainter {
 }
 
 /// Finite skeleton shimmer placeholder used while initial state is loading.
-class SkeletonCardPlaceholder extends StatelessWidget {
+class SkeletonCardPlaceholder extends StatefulWidget {
   const SkeletonCardPlaceholder({super.key, this.height = 88});
 
   final double height;
+
+  @override
+  State<SkeletonCardPlaceholder> createState() =>
+      _SkeletonCardPlaceholderState();
+}
+
+class _SkeletonCardPlaceholderState extends State<SkeletonCardPlaceholder>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+  bool _initialized = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 900),
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!AppMotion.enabled(context)) {
+      _controller.value = 1.0;
+    } else if (!_initialized) {
+      _controller.forward();
+    }
+    _initialized = true;
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -352,17 +431,32 @@ class SkeletonCardPlaceholder extends StatelessWidget {
         ? const Color(0xFF3E2D2D)
         : const Color(0xFFFFFBF8);
 
-    final box = Container(
-      height: height,
-      decoration: BoxDecoration(
-        color: baseColor,
-        borderRadius: BorderRadius.circular(20),
-      ),
-    );
+    if (!AppMotion.enabled(context)) {
+      return Container(
+        height: widget.height,
+        decoration: BoxDecoration(
+          color: baseColor,
+          borderRadius: BorderRadius.circular(20),
+        ),
+      );
+    }
 
-    if (!AppMotion.enabled(context)) return box;
-    return box
-        .animate()
-        .shimmer(duration: const Duration(milliseconds: 900), color: highlightColor);
+    return AnimatedBuilder(
+      animation: _controller,
+      builder: (context, _) {
+        final t = _controller.value;
+        return Container(
+          height: widget.height,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),
+            gradient: LinearGradient(
+              begin: Alignment(-1.5 + (3.0 * t), -0.2),
+              end: Alignment(-0.5 + (3.0 * t), 0.2),
+              colors: [baseColor, highlightColor, baseColor],
+            ),
+          ),
+        );
+      },
+    );
   }
 }

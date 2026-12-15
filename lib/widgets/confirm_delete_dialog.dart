@@ -1,18 +1,22 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../theme/app_colors.dart';
+import 'app_motion.dart';
 
-/// Shows a confirmation dialog for destructive delete or clear-data actions.
+/// Shows a confirmation dialog with a spring entrance for destructive actions.
 Future<bool> showConfirmDeleteDialog(
   BuildContext context, {
   required String title,
   required String message,
   String confirmLabel = 'Delete',
 }) async {
-  final result = await showDialog<bool>(
+  final animate = AppMotion.enabled(context);
+  final result = await showGeneralDialog<bool>(
     context: context,
-    builder: (dialogContext) {
+    barrierDismissible: true,
+    barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
+    transitionDuration: animate ? AppMotion.micro : Duration.zero,
+    pageBuilder: (dialogContext, _, _) {
       return AlertDialog(
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
@@ -25,7 +29,7 @@ Future<bool> showConfirmDeleteDialog(
             shape: BoxShape.circle,
           ),
           child: const Icon(
-            PhosphorIconsFill.warning,
+            Icons.warning_amber_rounded,
             color: AppColors.warning,
             size: 24,
           ),
@@ -48,6 +52,21 @@ Future<bool> showConfirmDeleteDialog(
             child: Text(confirmLabel),
           ),
         ],
+      );
+    },
+    transitionBuilder: (dialogContext, animation, _, child) {
+      if (!animate) return child;
+      final curved = CurvedAnimation(
+        parent: animation,
+        curve: AppMotion.springOut,
+        reverseCurve: Curves.easeInCubic,
+      );
+      return FadeTransition(
+        opacity: animation,
+        child: ScaleTransition(
+          scale: Tween<double>(begin: 0.92, end: 1.0).animate(curved),
+          child: child,
+        ),
       );
     },
   );

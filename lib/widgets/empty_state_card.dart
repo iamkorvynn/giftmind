@@ -1,6 +1,4 @@
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../theme/app_colors.dart';
 import 'app_motion.dart';
@@ -29,40 +27,31 @@ class EmptyStateCard extends StatelessWidget {
     final textSecondary = AppColors.adaptiveTextSecondary(context);
     final animate = AppMotion.enabled(context);
 
-    Widget emblem = Stack(
-      alignment: Alignment.center,
-      children: [
-        Container(
-          width: 76,
-          height: 76,
-          decoration: BoxDecoration(
-            color: AppColors.secondaryContainer.withValues(alpha: 0.45),
-            shape: BoxShape.circle,
+    final emblem = _AnimatedEmblem(
+      animate: animate,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Container(
+            width: 76,
+            height: 76,
+            decoration: BoxDecoration(
+              color: AppColors.secondaryContainer.withValues(alpha: 0.45),
+              shape: BoxShape.circle,
+            ),
           ),
-        ),
-        Container(
-          width: 56,
-          height: 56,
-          decoration: const BoxDecoration(
-            color: AppColors.primaryContainer,
-            shape: BoxShape.circle,
+          Container(
+            width: 56,
+            height: 56,
+            decoration: const BoxDecoration(
+              color: AppColors.primaryContainer,
+              shape: BoxShape.circle,
+            ),
+            child: Icon(icon, size: 28, color: AppColors.primaryDark),
           ),
-          child: Icon(icon, size: 28, color: AppColors.primaryDark),
-        ),
-      ],
+        ],
+      ),
     );
-
-    if (animate) {
-      emblem = emblem
-          .animate()
-          .scale(
-            begin: const Offset(0.85, 0.85),
-            end: const Offset(1, 1),
-            duration: AppMotion.transition,
-            curve: AppMotion.springOut,
-          )
-          .fadeIn(begin: 0.2, duration: AppMotion.transition);
-    }
 
     return Card(
       child: Padding(
@@ -93,12 +82,77 @@ class EmptyStateCard extends StatelessWidget {
               const SizedBox(height: 18),
               FilledButton.icon(
                 onPressed: onAction,
-                icon: const Icon(PhosphorIconsRegular.plus, size: 18),
+                icon: const Icon(Icons.add_rounded, size: 18),
                 label: Text(actionLabel!),
               ),
             ],
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _AnimatedEmblem extends StatefulWidget {
+  const _AnimatedEmblem({
+    required this.animate,
+    required this.child,
+  });
+
+  final bool animate;
+  final Widget child;
+
+  @override
+  State<_AnimatedEmblem> createState() => _AnimatedEmblemState();
+}
+
+class _AnimatedEmblemState extends State<_AnimatedEmblem>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+  late final Animation<double> _scale;
+  late final Animation<double> _opacity;
+  bool _started = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: AppMotion.transition,
+    );
+    _scale = Tween<double>(begin: 0.85, end: 1.0).animate(
+      CurvedAnimation(parent: _controller, curve: AppMotion.springOut),
+    );
+    _opacity = Tween<double>(begin: 0.2, end: 1.0).animate(
+      CurvedAnimation(parent: _controller, curve: AppMotion.easeOut),
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!widget.animate) {
+      _controller.value = 1.0;
+    } else if (!_started) {
+      _controller.forward();
+    }
+    _started = true;
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!widget.animate) return widget.child;
+    return FadeTransition(
+      opacity: _opacity,
+      child: ScaleTransition(
+        scale: _scale,
+        child: widget.child,
       ),
     );
   }

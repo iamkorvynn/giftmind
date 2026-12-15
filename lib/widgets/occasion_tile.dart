@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../models/occasion_type.dart';
 import '../models/upcoming_occasion_item.dart';
@@ -24,17 +23,17 @@ class OccasionTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final (icon, iconColor, bg) = switch (item.occasion.type) {
       OccasionType.birthday => (
-          PhosphorIconsFill.cake,
+          Icons.cake_rounded,
           AppColors.primaryDark,
           AppColors.primaryContainer,
         ),
       OccasionType.anniversary => (
-          PhosphorIconsFill.heart,
+          Icons.favorite_rounded,
           AppColors.secondary,
           AppColors.secondaryContainer,
         ),
       OccasionType.custom => (
-          PhosphorIconsFill.confetti,
+          Icons.celebration_rounded,
           AppColors.tertiary,
           AppColors.tertiaryContainer,
         ),
@@ -138,7 +137,7 @@ class OccasionTile extends StatelessWidget {
                               ),
                             ),
                             child: Text(
-                              'Turns ${item.turningAge}',
+                              'Turning ${item.turningAge}',
                               style: TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w600,

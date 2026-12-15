@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../state/app_controller.dart';
 import '../theme/app_colors.dart';
@@ -24,12 +23,40 @@ class GiftMindShell extends StatefulWidget {
   State<GiftMindShell> createState() => _GiftMindShellState();
 }
 
-class _GiftMindShellState extends State<GiftMindShell> {
+class _GiftMindShellState extends State<GiftMindShell>
+    with SingleTickerProviderStateMixin {
   int _currentIndex = 0;
+  late final AnimationController _tabFadeController;
+  late final Animation<double> _tabFadeAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+    _tabFadeController = AnimationController(
+      vsync: this,
+      duration: AppMotion.micro,
+      value: 1.0,
+    );
+    _tabFadeAnimation = CurvedAnimation(
+      parent: _tabFadeController,
+      curve: AppMotion.easeOut,
+    );
+  }
+
+  @override
+  void dispose() {
+    _tabFadeController.dispose();
+    super.dispose();
+  }
 
   void _onSelectTab(int index) {
     if (_currentIndex == index) return;
     setState(() => _currentIndex = index);
+    if (AppMotion.enabled(context)) {
+      _tabFadeController.forward(from: 0.35);
+    } else {
+      _tabFadeController.value = 1.0;
+    }
   }
 
   @override
@@ -46,19 +73,15 @@ class _GiftMindShellState extends State<GiftMindShell> {
     ];
 
     final animate = AppMotion.enabled(context);
+    final stack = IndexedStack(
+      index: _currentIndex,
+      children: pages,
+    );
 
     return Scaffold(
-      body: AnimatedSwitcher(
-        duration: animate ? AppMotion.micro : Duration.zero,
-        switchInCurve: AppMotion.easeOut,
-        child: KeyedSubtree(
-          key: ValueKey(_currentIndex),
-          child: IndexedStack(
-            index: _currentIndex,
-            children: pages,
-          ),
-        ),
-      ),
+      body: animate
+          ? FadeTransition(opacity: _tabFadeAnimation, child: stack)
+          : stack,
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
           border: Border(
@@ -70,28 +93,28 @@ class _GiftMindShellState extends State<GiftMindShell> {
           onDestinationSelected: _onSelectTab,
           destinations: const [
             NavigationDestination(
-              icon: Icon(PhosphorIconsRegular.house),
-              selectedIcon: Icon(PhosphorIconsFill.house),
+              icon: Icon(Icons.home_outlined),
+              selectedIcon: Icon(Icons.home_rounded),
               label: 'Home',
             ),
             NavigationDestination(
-              icon: Icon(PhosphorIconsRegular.users),
-              selectedIcon: Icon(PhosphorIconsFill.users),
+              icon: Icon(Icons.people_outline_rounded),
+              selectedIcon: Icon(Icons.people_rounded),
               label: 'People',
             ),
             NavigationDestination(
-              icon: Icon(PhosphorIconsRegular.calendarHeart),
-              selectedIcon: Icon(PhosphorIconsFill.calendarHeart),
+              icon: Icon(Icons.event_outlined),
+              selectedIcon: Icon(Icons.event_rounded),
               label: 'Upcoming',
             ),
             NavigationDestination(
-              icon: Icon(PhosphorIconsRegular.chartBar),
-              selectedIcon: Icon(PhosphorIconsFill.chartBar),
+              icon: Icon(Icons.bar_chart_outlined),
+              selectedIcon: Icon(Icons.bar_chart_rounded),
               label: 'Stats',
             ),
             NavigationDestination(
-              icon: Icon(PhosphorIconsRegular.gearSix),
-              selectedIcon: Icon(PhosphorIconsFill.gearSix),
+              icon: Icon(Icons.settings_outlined),
+              selectedIcon: Icon(Icons.settings_rounded),
               label: 'Settings',
             ),
           ],
