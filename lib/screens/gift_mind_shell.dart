@@ -1,13 +1,17 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../state/app_controller.dart';
+import '../theme/app_colors.dart';
+import '../widgets/app_motion.dart';
 import 'dashboard_screen.dart';
 import 'people_list_screen.dart';
 import 'settings_screen.dart';
 import 'stats_screen.dart';
 import 'upcoming_screen.dart';
 
-/// Root Material 3 NavigationBar shell switching between GiftMind's 5 tabs.
+/// Root Material 3 NavigationBar shell switching smoothly between GiftMind's
+/// 5 destinations while preserving per-tab state.
 class GiftMindShell extends StatefulWidget {
   const GiftMindShell({
     super.key,
@@ -24,6 +28,7 @@ class _GiftMindShellState extends State<GiftMindShell> {
   int _currentIndex = 0;
 
   void _onSelectTab(int index) {
+    if (_currentIndex == index) return;
     setState(() => _currentIndex = index);
   }
 
@@ -40,41 +45,57 @@ class _GiftMindShellState extends State<GiftMindShell> {
       SettingsScreen(controller: widget.controller),
     ];
 
+    final animate = AppMotion.enabled(context);
+
     return Scaffold(
-      body: IndexedStack(
-        index: _currentIndex,
-        children: pages,
+      body: AnimatedSwitcher(
+        duration: animate ? AppMotion.micro : Duration.zero,
+        switchInCurve: AppMotion.easeOut,
+        child: KeyedSubtree(
+          key: ValueKey(_currentIndex),
+          child: IndexedStack(
+            index: _currentIndex,
+            children: pages,
+          ),
+        ),
       ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _currentIndex,
-        onDestinationSelected: _onSelectTab,
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home),
-            label: 'Home',
+      bottomNavigationBar: Container(
+        decoration: BoxDecoration(
+          border: Border(
+            top: BorderSide(color: AppColors.adaptiveBorder(context)),
           ),
-          NavigationDestination(
-            icon: Icon(Icons.people_outline),
-            selectedIcon: Icon(Icons.people),
-            label: 'People',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.event_outlined),
-            selectedIcon: Icon(Icons.event),
-            label: 'Upcoming',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.bar_chart_outlined),
-            selectedIcon: Icon(Icons.bar_chart),
-            label: 'Stats',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.settings_outlined),
-            selectedIcon: Icon(Icons.settings),
-            label: 'Settings',
-          ),
-        ],
+        ),
+        child: NavigationBar(
+          selectedIndex: _currentIndex,
+          onDestinationSelected: _onSelectTab,
+          destinations: const [
+            NavigationDestination(
+              icon: Icon(PhosphorIconsRegular.house),
+              selectedIcon: Icon(PhosphorIconsFill.house),
+              label: 'Home',
+            ),
+            NavigationDestination(
+              icon: Icon(PhosphorIconsRegular.users),
+              selectedIcon: Icon(PhosphorIconsFill.users),
+              label: 'People',
+            ),
+            NavigationDestination(
+              icon: Icon(PhosphorIconsRegular.calendarHeart),
+              selectedIcon: Icon(PhosphorIconsFill.calendarHeart),
+              label: 'Upcoming',
+            ),
+            NavigationDestination(
+              icon: Icon(PhosphorIconsRegular.chartBar),
+              selectedIcon: Icon(PhosphorIconsFill.chartBar),
+              label: 'Stats',
+            ),
+            NavigationDestination(
+              icon: Icon(PhosphorIconsRegular.gearSix),
+              selectedIcon: Icon(PhosphorIconsFill.gearSix),
+              label: 'Settings',
+            ),
+          ],
+        ),
       ),
     );
   }
