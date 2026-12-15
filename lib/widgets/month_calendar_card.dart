@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../models/upcoming_occasion_item.dart';
 import '../theme/app_colors.dart';
 import '../utils/date_time_utils.dart';
+import 'app_motion.dart';
 
 /// Interactive monthly calendar highlighting days that have recurring occasions.
 class MonthCalendarCard extends StatelessWidget {
@@ -47,10 +49,11 @@ class MonthCalendarCard extends StatelessWidget {
 
     final totalCells = leadingBlanks + totalDays;
     final rowCount = (totalCells / 7).ceil();
+    final textMuted = AppColors.adaptiveTextMuted(context);
 
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(14),
+        padding: const EdgeInsets.all(16),
         child: Column(
           children: [
             Row(
@@ -59,22 +62,28 @@ class MonthCalendarCard extends StatelessWidget {
                 IconButton(
                   tooltip: 'Previous month',
                   onPressed: onPreviousMonth,
-                  icon: const Icon(Icons.chevron_left),
+                  icon: const Icon(PhosphorIconsRegular.caretLeft, size: 20),
                 ),
-                Text(
-                  DateTimeUtils.formatMonthYear(year, month),
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
+                AnimatedSwitcher(
+                  duration: AppMotion.enabled(context)
+                      ? AppMotion.micro
+                      : Duration.zero,
+                  child: Text(
+                    DateTimeUtils.formatMonthYear(year, month),
+                    key: ValueKey('$year-$month'),
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w800,
+                        ),
+                  ),
                 ),
                 IconButton(
                   tooltip: 'Next month',
                   onPressed: onNextMonth,
-                  icon: const Icon(Icons.chevron_right),
+                  icon: const Icon(PhosphorIconsRegular.caretRight, size: 20),
                 ),
               ],
             ),
-            const SizedBox(height: 6),
+            const SizedBox(height: 8),
             Row(
               children: _weekdayHeaders
                   .map(
@@ -82,10 +91,10 @@ class MonthCalendarCard extends StatelessWidget {
                       child: Center(
                         child: Text(
                           h,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
-                            color: AppColors.textMuted,
+                            color: textMuted,
                           ),
                         ),
                       ),
@@ -137,11 +146,14 @@ class MonthCalendarCard extends StatelessWidget {
         selectedDate!.year == year &&
         selectedDate!.month == month &&
         selectedDate!.day == dayNumber;
+    final animate = AppMotion.enabled(context);
 
     return InkWell(
       borderRadius: BorderRadius.circular(18),
       onTap: () => onSelectDate(cellDate),
-      child: Container(
+      child: AnimatedContainer(
+        duration: animate ? AppMotion.micro : Duration.zero,
+        curve: AppMotion.easeOut,
         height: 36,
         decoration: BoxDecoration(
           color: isSelected
@@ -164,7 +176,7 @@ class MonthCalendarCard extends StatelessWidget {
                     ? Colors.white
                     : hasEvent
                         ? AppColors.primaryDark
-                        : AppColors.textPrimary,
+                        : AppColors.adaptiveTextPrimary(context),
               ),
             ),
             if (hasEvent)

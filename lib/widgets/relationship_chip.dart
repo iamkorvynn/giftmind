@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_colors.dart';
 
-/// Compact badge displaying a person's relationship label.
+/// Compact pill badge displaying a person's relationship label.
 class RelationshipChip extends StatelessWidget {
   const RelationshipChip({super.key, required this.label});
 
@@ -10,18 +10,23 @@ class RelationshipChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = AppColors.isDark(context);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
       decoration: BoxDecoration(
-        color: AppColors.secondaryContainer,
-        borderRadius: BorderRadius.circular(16),
+        color: isDark
+            ? AppColors.darkSecondaryContainer
+            : AppColors.secondaryContainer,
+        borderRadius: BorderRadius.circular(999),
       ),
       child: Text(
         label,
-        style: const TextStyle(
-          color: AppColors.onSecondaryContainer,
-          fontSize: 12,
-          fontWeight: FontWeight.w600,
+        style: TextStyle(
+          color: isDark
+              ? AppColors.darkOnSecondaryContainer
+              : AppColors.onSecondaryContainer,
+          fontSize: 11.5,
+          fontWeight: FontWeight.w700,
         ),
       ),
     );
