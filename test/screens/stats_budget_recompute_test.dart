@@ -45,12 +45,12 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(home: StatsScreen(controller: controller)),
       );
-      await tester.pump();
+      await tester.pumpAndSettle();
 
       expect(find.text(r'$55.00'), findsWidgets);
 
       await controller.deletePerson(p.id!);
-      await tester.pump();
+      await tester.pumpAndSettle();
 
       expect(find.text(r'$55.00'), findsNothing);
       await tester.scrollUntilVisible(find.text('No gifts given yet'), 200);

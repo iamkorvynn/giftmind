@@ -65,7 +65,7 @@ void main() {
           matching: find.text('Stats'),
         ),
       );
-      await tester.pump();
+      await tester.pumpAndSettle();
       expect(find.text('1'), findsWidgets);
     });
   });

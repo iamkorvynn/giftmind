@@ -39,7 +39,9 @@ void main() {
       expect(find.text('Maya • Birthday'), findsOneWidget);
       expect(find.text('€45.00'), findsOneWidget);
       expect(find.text('Limited edition pressing'), findsOneWidget);
-      expect(find.text('Mark Given'), findsOneWidget);
+      expect(find.text('Idea'), findsOneWidget);
+      expect(find.text('Bought'), findsOneWidget);
+      expect(find.text('Given'), findsOneWidget);
 
       await tester.tap(find.text('Vintage Vinyl'));
       await tester.tap(find.byTooltip('Delete gift idea'));

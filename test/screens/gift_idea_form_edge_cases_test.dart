@@ -63,8 +63,12 @@ void main() {
 
       expect(find.byKey(const ValueKey('gift_given_date_picker')), findsNothing);
 
-      await tester.drag(find.byType(SingleChildScrollView), const Offset(0, -300));
-      await tester.pump();
+      await tester.scrollUntilVisible(
+        find.byKey(const ValueKey('gift_save_button')),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('gift_save_button')));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 100));
@@ -94,8 +98,12 @@ void main() {
         find.byKey(const ValueKey('gift_price_field')),
         '40',
       );
-      await tester.drag(find.byType(SingleChildScrollView), const Offset(0, -300));
-      await tester.pump();
+      await tester.scrollUntilVisible(
+        find.byKey(const ValueKey('gift_save_button')),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('gift_save_button')));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 100));

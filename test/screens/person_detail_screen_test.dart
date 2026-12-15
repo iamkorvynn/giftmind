@@ -5,6 +5,7 @@ import 'package:giftmind/screens/person_detail_screen.dart';
 import 'package:giftmind/services/gift_mind_repository.dart';
 import 'package:giftmind/state/app_controller.dart';
 import 'package:giftmind/utils/date_time_utils.dart';
+import 'package:giftmind/widgets/gift_idea_card.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
@@ -59,14 +60,27 @@ void main() {
       expect(find.text('Loves ceramics'), findsOneWidget);
       expect(find.text(r'Remaining: $100.00'), findsOneWidget);
 
-      await tester.scrollUntilVisible(find.text('Mark Bought'), 200);
-      await tester.pump();
-      await tester.tap(find.text('Mark Bought'));
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 100));
+      final boughtStep = find.descendant(
+        of: find.byType(GiftIdeaCard),
+        matching: find.text('Bought'),
+      );
+      await tester.scrollUntilVisible(
+        boughtStep,
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(boughtStep);
+      await tester.pumpAndSettle();
 
       expect(controller.gifts.first.status, GiftStatus.bought);
-      expect(find.text('Mark Given'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byType(GiftIdeaCard),
+          matching: find.text('Given'),
+        ),
+        findsOneWidget,
+      );
       await tester.scrollUntilVisible(
         find.text(r'Over budget by $20.00'),
         -200,
@@ -100,7 +114,11 @@ void main() {
       await tester.pump();
 
       final searchField = find.byKey(const ValueKey('person_gift_search_field'));
-      await tester.scrollUntilVisible(searchField, 200);
+      await tester.scrollUntilVisible(
+        searchField,
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
       await tester.pump();
       await tester.enterText(searchField, 'scarf');
       await tester.pump();

@@ -45,7 +45,7 @@ void main() {
       await tester.pump();
 
       await tester.tap(find.byKey(const ValueKey('toggle_calendar_button')));
-      await tester.pump();
+      await tester.pumpAndSettle();
 
       expect(find.text("Aria's Birthday"), findsOneWidget);
       expect(find.text("Liam's Birthday"), findsOneWidget);

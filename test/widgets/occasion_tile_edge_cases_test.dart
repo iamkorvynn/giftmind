@@ -27,7 +27,7 @@ void main() {
 
       expect(find.text('Wedding Anniversary'), findsOneWidget);
       expect(find.text('Today!'), findsOneWidget);
-      expect(find.byIcon(Icons.favorite_outline), findsOneWidget);
+      expect(find.byIcon(Icons.favorite_rounded), findsOneWidget);
     });
 
     testWidgets('renders custom occasion celebration icon and Tomorrow badge', (tester) async {
@@ -50,7 +50,7 @@ void main() {
 
       expect(find.text('Graduation'), findsOneWidget);
       expect(find.text('Tomorrow'), findsOneWidget);
-      expect(find.byIcon(Icons.celebration_outlined), findsOneWidget);
+      expect(find.byIcon(Icons.celebration_rounded), findsOneWidget);
     });
   });
 }

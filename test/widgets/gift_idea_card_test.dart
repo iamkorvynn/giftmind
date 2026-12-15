@@ -6,7 +6,7 @@ import 'package:giftmind/widgets/gift_idea_card.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
-  testWidgets('GiftIdeaCard displays Mark Bought for idea and triggers callback', (tester) async {
+  testWidgets('GiftIdeaCard displays 3-step tracker and triggers advance on Bought tap', (tester) async {
     var advanced = false;
     final gift = GiftIdea(
       id: 1,
@@ -29,13 +29,17 @@ void main() {
         ),
       ),
     );
-    await tester.pump();
+    await tester.pumpAndSettle();
 
     expect(find.text('Ceramic Pour Over'), findsOneWidget);
     expect(find.text(r'$42.00'), findsOneWidget);
     expect(find.text('Blue Bottle'), findsOneWidget);
-    await tester.tap(find.text('Mark Bought'));
-    await tester.pump();
+    expect(find.text('Idea'), findsOneWidget);
+    expect(find.text('Bought'), findsOneWidget);
+    expect(find.text('Given'), findsOneWidget);
+
+    await tester.tap(find.text('Bought'));
+    await tester.pumpAndSettle();
     expect(advanced, isTrue);
   });
 
@@ -60,11 +64,12 @@ void main() {
         ),
       ),
     );
-    await tester.pump();
+    await tester.pumpAndSettle();
 
     expect(find.text('No price'), findsOneWidget);
     expect(find.textContaining('Given '), findsOneWidget);
-    expect(find.text('Mark Bought'), findsNothing);
-    expect(find.text('Mark Given'), findsNothing);
+    expect(find.text('Idea'), findsOneWidget);
+    expect(find.text('Bought'), findsOneWidget);
+    expect(find.text('Given'), findsOneWidget);
   });
 }
