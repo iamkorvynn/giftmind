@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../models/person.dart';
 import '../models/relationship_type.dart';
@@ -7,9 +8,10 @@ import '../theme/app_colors.dart';
 import '../utils/currency_utils.dart';
 import '../utils/date_time_utils.dart';
 import '../utils/validators.dart';
+import '../widgets/app_motion.dart';
 
-/// Add or edit a person using a SingleChildScrollView + Column form so
-/// off-screen fields always remain mounted and validated on save.
+/// Add or edit a person matching the Stitch Person Form design while keeping
+/// off-screen fields mounted in a SingleChildScrollView for validation.
 class PersonFormScreen extends StatefulWidget {
   const PersonFormScreen({
     super.key,
@@ -35,6 +37,7 @@ class _PersonFormScreenState extends State<PersonFormScreen> {
 
   late DateTime _birthday;
   late String _selectedRelationshipOption;
+  int _selectedSwatchIndex = 0;
   bool _isSaving = false;
 
   static const _customOptionKey = '__custom__';
@@ -62,6 +65,10 @@ class _PersonFormScreenState extends State<PersonFormScreen> {
         _customRelController =
             TextEditingController(text: existing.relationship);
       }
+      if (existing.name.isNotEmpty) {
+        _selectedSwatchIndex =
+            existing.name.codeUnitAt(0) % AppColors.avatarTints.length;
+      }
     } else {
       final now = DateTime.now();
       _birthday = DateTime(now.year - 25, now.month, now.day);
@@ -77,6 +84,16 @@ class _PersonFormScreenState extends State<PersonFormScreen> {
     _budgetController.dispose();
     _notesController.dispose();
     super.dispose();
+  }
+
+  String _previewInitials(String name) {
+    final trimmed = name.trim();
+    if (trimmed.isEmpty) return '?';
+    final parts = trimmed.split(RegExp(r'\s+'));
+    if (parts.length >= 2) {
+      return '${parts.first[0]}${parts.last[0]}'.toUpperCase();
+    }
+    return trimmed.substring(0, trimmed.length >= 2 ? 2 : 1).toUpperCase();
   }
 
   Future<void> _pickBirthday() async {
@@ -137,44 +154,183 @@ class _PersonFormScreenState extends State<PersonFormScreen> {
   @override
   Widget build(BuildContext context) {
     final currency = widget.controller.settings.currencySymbol;
+    final (avatarBg, avatarFg) = AppColors.avatarTints[_selectedSwatchIndex];
+    final textPrimary = AppColors.adaptiveTextPrimary(context);
+    final textSecondary = AppColors.adaptiveTextSecondary(context);
+    final animate = AppMotion.enabled(context);
 
     return Scaffold(
       appBar: AppBar(
         title: Text(widget.isEditing ? 'Edit Person' : 'Add Person'),
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         child: Form(
           key: _formKey,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              TextFormField(
-                key: const ValueKey('person_name_field'),
-                controller: _nameController,
-                textCapitalization: TextCapitalization.words,
-                decoration: const InputDecoration(
-                  labelText: 'Name *',
-                  hintText: 'e.g. Maya Lin',
-                  prefixIcon: Icon(Icons.person_outline),
+              StaggeredEntrance(
+                index: 0,
+                child: Column(
+                  children: [
+                    ValueListenableBuilder<TextEditingValue>(
+                      valueListenable: _nameController,
+                      builder: (context, value, _) {
+                        return AnimatedContainer(
+                          duration: animate ? AppMotion.micro : Duration.zero,
+                          width: 88,
+                          height: 88,
+                          decoration: BoxDecoration(
+                            color: avatarBg,
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: AppColors.primary.withValues(alpha: 0.25),
+                              width: 2.5,
+                            ),
+                            boxShadow: [
+                              BoxShadow(
+                                color: AppColors.primary.withValues(alpha: 0.08),
+                                blurRadius: 12,
+                                offset: const Offset(0, 4),
+                              ),
+                            ],
+                          ),
+                          alignment: Alignment.center,
+                          child: Text(
+                            _previewInitials(value.text),
+                            style: TextStyle(
+                              color: avatarFg,
+                              fontSize: 28,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                    const SizedBox(height: 12),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        for (var i = 0; i < AppColors.avatarTints.length; i++)
+                          GestureDetector(
+                            onTap: () =>
+                                setState(() => _selectedSwatchIndex = i),
+                            child: AnimatedContainer(
+                              duration: animate
+                                  ? AppMotion.micro
+                                  : Duration.zero,
+                              margin: const EdgeInsets.symmetric(horizontal: 6),
+                              width: 28,
+                              height: 28,
+                              decoration: BoxDecoration(
+                                color: AppColors.avatarTints[i].$1,
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: _selectedSwatchIndex == i
+                                      ? AppColors.primary
+                                      : AppColors.adaptiveBorder(context),
+                                  width: _selectedSwatchIndex == i ? 2.5 : 1,
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ],
                 ),
-                validator: (v) =>
-                    Validators.requiredText(v, fieldName: 'Name'),
+              ),
+              const SizedBox(height: 20),
+              StaggeredEntrance(
+                index: 1,
+                child: TextFormField(
+                  key: const ValueKey('person_name_field'),
+                  controller: _nameController,
+                  textCapitalization: TextCapitalization.words,
+                  decoration: const InputDecoration(
+                    labelText: 'Name *',
+                    hintText: 'e.g. Maya Lin',
+                    prefixIcon: Icon(PhosphorIconsRegular.user, size: 20),
+                  ),
+                  validator: (v) =>
+                      Validators.requiredText(v, fieldName: 'Name'),
+                ),
               ),
               const SizedBox(height: 16),
-              InkWell(
-                key: const ValueKey('person_birthday_picker'),
-                borderRadius: BorderRadius.circular(12),
-                onTap: _pickBirthday,
-                child: InputDecorator(
-                  decoration: const InputDecoration(
-                    labelText: 'Birthday *',
-                    prefixIcon: Icon(Icons.cake_outlined),
-                    suffixIcon: Icon(Icons.calendar_today_outlined),
-                  ),
-                  child: Text(
-                    DateTimeUtils.formatFullDate(_birthday),
-                    style: Theme.of(context).textTheme.bodyLarge,
+              StaggeredEntrance(
+                index: 2,
+                child: InkWell(
+                  key: const ValueKey('person_birthday_picker'),
+                  borderRadius: BorderRadius.circular(20),
+                  onTap: _pickBirthday,
+                  child: Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(14),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 42,
+                            height: 42,
+                            decoration: const BoxDecoration(
+                              color: AppColors.secondaryContainer,
+                              shape: BoxShape.circle,
+                            ),
+                            child: const Icon(
+                              PhosphorIconsFill.cake,
+                              color: AppColors.secondary,
+                              size: 20,
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'Birthday *',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .labelMedium
+                                      ?.copyWith(
+                                        color: textSecondary,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  DateTimeUtils.formatFullDate(_birthday),
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .titleSmall
+                                      ?.copyWith(
+                                        fontWeight: FontWeight.w700,
+                                        color: textPrimary,
+                                      ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 5,
+                            ),
+                            decoration: BoxDecoration(
+                              color: AppColors.primaryContainer,
+                              borderRadius: BorderRadius.circular(999),
+                            ),
+                            child: Text(
+                              DateTimeUtils.formatMonthDay(_birthday),
+                              style: const TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.primaryDark,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
               ),
@@ -183,7 +339,7 @@ class _PersonFormScreenState extends State<PersonFormScreen> {
                 'Relationship',
                 style: Theme.of(context).textTheme.titleSmall?.copyWith(
                       fontWeight: FontWeight.w700,
-                      color: AppColors.textPrimary,
+                      color: textPrimary,
                     ),
               ),
               const SizedBox(height: 8),
@@ -220,7 +376,7 @@ class _PersonFormScreenState extends State<PersonFormScreen> {
                   decoration: const InputDecoration(
                     labelText: 'Custom relationship label *',
                     hintText: 'e.g. Mentor, Neighbor, Cousin',
-                    prefixIcon: Icon(Icons.label_outline),
+                    prefixIcon: Icon(PhosphorIconsRegular.tag, size: 20),
                   ),
                   validator: (v) => Validators.requiredText(
                     v,
@@ -237,7 +393,8 @@ class _PersonFormScreenState extends State<PersonFormScreen> {
                 decoration: InputDecoration(
                   labelText: 'Planned budget ($currency)',
                   hintText: '0.00',
-                  prefixIcon: const Icon(Icons.account_balance_wallet_outlined),
+                  prefixIcon:
+                      const Icon(PhosphorIconsRegular.wallet, size: 20),
                 ),
                 validator: (v) => Validators.optionalNonNegativeAmount(
                   v,
@@ -252,7 +409,7 @@ class _PersonFormScreenState extends State<PersonFormScreen> {
                 textCapitalization: TextCapitalization.sentences,
                 decoration: const InputDecoration(
                   labelText: 'Notes (optional)',
-                  hintText: 'Sizes, favorite colors, hobbies...',
+                  hintText: 'Gift preferences, sizes, favorite colors...',
                   alignLabelWithHint: true,
                 ),
               ),
@@ -260,7 +417,7 @@ class _PersonFormScreenState extends State<PersonFormScreen> {
               FilledButton.icon(
                 key: const ValueKey('person_save_button'),
                 onPressed: _isSaving ? null : _save,
-                icon: const Icon(Icons.check),
+                icon: const Icon(PhosphorIconsBold.check, size: 18),
                 label: Text(
                   _isSaving
                       ? 'Saving...'

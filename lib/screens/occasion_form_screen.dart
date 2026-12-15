@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../models/occasion.dart';
 import '../models/occasion_type.dart';
@@ -7,9 +8,10 @@ import '../theme/app_colors.dart';
 import '../utils/currency_utils.dart';
 import '../utils/date_time_utils.dart';
 import '../utils/validators.dart';
+import '../widgets/app_motion.dart';
 
 /// Add or edit an occasion (birthday, anniversary, or custom),
-/// linked to a person or standalone.
+/// matching the Stitch Occasion Form design.
 class OccasionFormScreen extends StatefulWidget {
   const OccasionFormScreen({
     super.key,
@@ -131,18 +133,47 @@ class _OccasionFormScreenState extends State<OccasionFormScreen> {
     final validIds = people.map((p) => p.id).toSet();
     final safePersonId =
         (_personId != null && validIds.contains(_personId)) ? _personId : null;
+    final textPrimary = AppColors.adaptiveTextPrimary(context);
+    final textSecondary = AppColors.adaptiveTextSecondary(context);
+    final animate = AppMotion.enabled(context);
 
     return Scaffold(
       appBar: AppBar(
         title: Text(widget.isEditing ? 'Edit Occasion' : 'Add Occasion'),
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         child: Form(
           key: _formKey,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              Text(
+                'Occasion type',
+                style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      color: textPrimary,
+                    ),
+              ),
+              const SizedBox(height: 10),
+              Row(
+                children: [
+                  for (var i = 0; i < OccasionType.values.length; i++) ...[
+                    if (i > 0) const SizedBox(width: 10),
+                    Expanded(
+                      child: _OccasionTypeTile(
+                        type: OccasionType.values[i],
+                        selected: _type == OccasionType.values[i],
+                        enabled: !_isAutoBirthday,
+                        animate: animate,
+                        onTap: () =>
+                            setState(() => _type = OccasionType.values[i]),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+              const SizedBox(height: 18),
               TextFormField(
                 key: const ValueKey('occasion_title_field'),
                 controller: _titleController,
@@ -150,62 +181,94 @@ class _OccasionFormScreenState extends State<OccasionFormScreen> {
                 textCapitalization: TextCapitalization.words,
                 decoration: const InputDecoration(
                   labelText: 'Occasion title *',
-                  hintText: 'e.g. Wedding Anniversary, Graduation',
-                  prefixIcon: Icon(Icons.celebration_outlined),
+                  hintText: 'e.g. Mom & Dad Anniversary',
+                  prefixIcon: Icon(PhosphorIconsRegular.confetti, size: 20),
                 ),
                 validator: (v) =>
                     Validators.requiredText(v, fieldName: 'Occasion title'),
               ),
-              const SizedBox(height: 18),
-              Text(
-                'Occasion type',
-                style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.textPrimary,
-                    ),
-              ),
-              const SizedBox(height: 8),
-              SegmentedButton<OccasionType>(
-                segments: [
-                  for (final type in OccasionType.values)
-                    ButtonSegment<OccasionType>(
-                      value: type,
-                      label: Text(type.label),
-                    ),
-                ],
-                selected: {_type},
-                onSelectionChanged: _isAutoBirthday
-                    ? null
-                    : (selection) {
-                        setState(() => _type = selection.first);
-                      },
-              ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 14),
               InkWell(
                 key: const ValueKey('occasion_date_picker'),
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(20),
                 onTap: _isAutoBirthday ? null : _pickDate,
-                child: InputDecorator(
-                  decoration: InputDecoration(
-                    labelText: 'Date (repeats yearly) *',
-                    prefixIcon: const Icon(Icons.event_outlined),
-                    suffixIcon: _isAutoBirthday
-                        ? null
-                        : const Icon(Icons.calendar_today_outlined),
-                    helperText: _isAutoBirthday
-                        ? 'Synced with person birthday'
-                        : null,
+                child: Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(14),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 42,
+                          height: 42,
+                          decoration: const BoxDecoration(
+                            color: AppColors.secondaryContainer,
+                            shape: BoxShape.circle,
+                          ),
+                          child: const Icon(
+                            PhosphorIconsFill.calendar,
+                            color: AppColors.secondary,
+                            size: 20,
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Date (repeats yearly) *',
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .labelMedium
+                                    ?.copyWith(
+                                      color: textSecondary,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                              ),
+                              const SizedBox(height: 2),
+                              Text(
+                                DateTimeUtils.formatFullDate(_date),
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .titleSmall
+                                    ?.copyWith(
+                                      fontWeight: FontWeight.w700,
+                                      color: textPrimary,
+                                    ),
+                              ),
+                              if (_isAutoBirthday)
+                                Padding(
+                                  padding: const EdgeInsets.only(top: 2),
+                                  child: Text(
+                                    'Synced with person birthday',
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      color: AppColors.primary,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ),
+                            ],
+                          ),
+                        ),
+                        if (!_isAutoBirthday)
+                          Icon(
+                            PhosphorIconsRegular.caretRight,
+                            size: 18,
+                            color: textSecondary,
+                          ),
+                      ],
+                    ),
                   ),
-                  child: Text(DateTimeUtils.formatFullDate(_date)),
                 ),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 14),
               DropdownButtonFormField<int?>(
                 key: const ValueKey('occasion_person_dropdown'),
                 initialValue: safePersonId,
                 decoration: const InputDecoration(
                   labelText: 'Person (optional)',
-                  prefixIcon: Icon(Icons.person_outline),
+                  prefixIcon: Icon(PhosphorIconsRegular.user, size: 20),
                 ),
                 items: [
                   const DropdownMenuItem<int?>(
@@ -222,7 +285,7 @@ class _OccasionFormScreenState extends State<OccasionFormScreen> {
                     ? null
                     : (value) => setState(() => _personId = value),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 14),
               TextFormField(
                 key: const ValueKey('occasion_budget_field'),
                 controller: _budgetController,
@@ -231,14 +294,15 @@ class _OccasionFormScreenState extends State<OccasionFormScreen> {
                 decoration: InputDecoration(
                   labelText: 'Planned budget ($currency)',
                   hintText: '0.00',
-                  prefixIcon: const Icon(Icons.account_balance_wallet_outlined),
+                  prefixIcon:
+                      const Icon(PhosphorIconsRegular.wallet, size: 20),
                 ),
                 validator: (v) => Validators.optionalNonNegativeAmount(
                   v,
                   fieldName: 'Planned budget',
                 ),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 14),
               TextFormField(
                 key: const ValueKey('occasion_notes_field'),
                 controller: _notesController,
@@ -254,7 +318,7 @@ class _OccasionFormScreenState extends State<OccasionFormScreen> {
               FilledButton.icon(
                 key: const ValueKey('occasion_save_button'),
                 onPressed: _isSaving ? null : _save,
-                icon: const Icon(Icons.check),
+                icon: const Icon(PhosphorIconsBold.check, size: 18),
                 label: Text(
                   _isSaving
                       ? 'Saving...'
@@ -263,6 +327,95 @@ class _OccasionFormScreenState extends State<OccasionFormScreen> {
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _OccasionTypeTile extends StatelessWidget {
+  const _OccasionTypeTile({
+    required this.type,
+    required this.selected,
+    required this.enabled,
+    required this.animate,
+    required this.onTap,
+  });
+
+  final OccasionType type;
+  final bool selected;
+  final bool enabled;
+  final bool animate;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final (regularIcon, filledIcon) = switch (type) {
+      OccasionType.birthday => (
+          PhosphorIconsRegular.cake,
+          PhosphorIconsFill.cake,
+        ),
+      OccasionType.anniversary => (
+          PhosphorIconsRegular.heart,
+          PhosphorIconsFill.heart,
+        ),
+      OccasionType.custom => (
+          PhosphorIconsRegular.confetti,
+          PhosphorIconsFill.confetti,
+        ),
+    };
+
+    return ScaleTap(
+      onTap: enabled ? onTap : null,
+      scaleDown: 0.96,
+      child: AnimatedContainer(
+        duration: animate ? AppMotion.micro : Duration.zero,
+        curve: AppMotion.easeOut,
+        padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
+        decoration: BoxDecoration(
+          color: selected
+              ? AppColors.primaryContainer
+              : AppColors.adaptiveSurface(context),
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(
+            color: selected
+                ? AppColors.primary.withValues(alpha: 0.4)
+                : AppColors.adaptiveBorder(context),
+            width: selected ? 1.5 : 1,
+          ),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 38,
+              height: 38,
+              decoration: BoxDecoration(
+                color: selected
+                    ? AppColors.primary
+                    : AppColors.adaptiveSurfaceLow(context),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                selected ? filledIcon : regularIcon,
+                size: 19,
+                color: selected
+                    ? Colors.white
+                    : AppColors.adaptiveTextSecondary(context),
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              type.label,
+              style: TextStyle(
+                fontSize: 12.5,
+                fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+                color: selected
+                    ? AppColors.onPrimaryContainer
+                    : AppColors.adaptiveTextSecondary(context),
+              ),
+            ),
+          ],
         ),
       ),
     );
