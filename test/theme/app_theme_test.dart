@@ -37,11 +37,22 @@ void main() {
       expect(theme.colorScheme.tertiary, AppColors.tertiary);
     });
 
-    test('configures card and input themes with rounded corners', () {
+    test('configures card and input themes with 20dp rounded corners', () {
       final theme = AppTheme.light;
       final cardShape = theme.cardTheme.shape as RoundedRectangleBorder;
-      expect(cardShape.borderRadius, BorderRadius.circular(16));
+      expect(cardShape.borderRadius, BorderRadius.circular(20));
       expect(theme.inputDecorationTheme.filled, isTrue);
+    });
+
+    test('provides warm celebratory dark theme with 20dp rounded cards', () {
+      final theme = AppTheme.dark;
+      expect(theme.useMaterial3, isTrue);
+      expect(theme.colorScheme.brightness, Brightness.dark);
+      expect(theme.scaffoldBackgroundColor, AppColors.darkBackground);
+      expect(theme.colorScheme.primary, AppColors.primary);
+      expect(theme.colorScheme.secondary, AppColors.secondary);
+      final cardShape = theme.cardTheme.shape as RoundedRectangleBorder;
+      expect(cardShape.borderRadius, BorderRadius.circular(20));
     });
   });
 }
